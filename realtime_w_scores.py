@@ -378,6 +378,15 @@ def main_once():
     e2e_short = t_tts_end - t_stt_start
     print(f"[LAT] STT={stt_lat:.3f}s  postSTT->preTTS={post_stt_to_pre_tts:.3f}s  "
           f"TTS_proc={tts_proc:.3f}s  E2E(short)={e2e_short:.3f}s")
+    # STT accuracy (WER/CER)
+    gt = os.environ.get("GT_TRANSCRIPT", "").strip() 
+    if gt:
+        try:
+            print(f"[STT] WER={wer(gt, txt):.3f} CER={cer(gt, txt):.3f}") 
+        except Exception: 
+            print("[STT] WER/CER: error computing") 
+    else: 
+        print("[STT] WER/CER: N/A (set env GT_TRANSCRIPT for reference)")
 
     # Wake stats
     wf = MET["wake"]["false"]
